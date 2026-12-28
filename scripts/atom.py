@@ -66,8 +66,24 @@ def atom(cx, cy, R, t, uid="a", seed=26):
         f'<radialGradient id="{uid}g"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#ffdce1" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
         f'<radialGradient id="{uid}h"><stop offset=".2" stop-color="{t["red"]}" stop-opacity=".62"/><stop offset=".5" stop-color="{t["red"]}" stop-opacity=".16"/><stop offset="1" stop-color="{t["red"]}" stop-opacity="0"/></radialGradient>'
         f'<radialGradient id="{uid}e"><stop offset="0" stop-color="{t["red"]}" stop-opacity=".75"/><stop offset="1" stop-color="{t["red"]}" stop-opacity="0"/></radialGradient>')
-    ball = (f'<circle r="{n(core)}" fill="url(#{uid}c)"/><circle cx="{n(-core*.3)}" cy="{n(-core*.32)}" r="{n(core*.62)}" fill="url(#{uid}g)"/>'
-            f'<path d="M{n(-core*.86)} {n(core*.5)}A{n(core)} {n(core)} 0 0 0 {n(core*.86)} {n(core*.5)}" fill="none" stroke="#ff4757" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round"/>')
+    # molten surface: blobs carried round the sphere, clipped to it, dimming at the rim
+    blobs = []; br = random.Random(5)
+    for i in range(11):
+        lat = -.95 + 1.9*i/10; ph = i*2.4; hot = i % 2 == 0; rr = core*br.uniform(.34, .52); V = [[], [], [], []]
+        for k in range(25):
+            th = ph + TAU*k/24; x, y, z = math.cos(lat)*math.sin(th), math.sin(lat), math.cos(lat)*math.cos(th)
+            V[0].append(n(core*(x*.95 - y*.3))); V[1].append(n(core*(y*.95 + x*.3)))
+            V[2].append(n(rr*(.35 + .65*max(z, 0)))); V[3].append(f"{max(0, min(1, z*1.6)):.2f}")
+        an = "".join(f'<animate attributeName="{a}" dur="7s" repeatCount="indefinite" values="{";".join(v)}"/>' for a, v in zip(("cx", "cy", "rx", "opacity"), V))
+        blobs.append(f'<ellipse cx="{V[0][0]}" cy="{V[1][0]}" rx="{V[2][0]}" ry="{n(rr)}" opacity="{V[3][0]}" fill="url(#{uid}{"k" if hot else "d"})">{an}</ellipse>')
+    defs.append(f'<clipPath id="{uid}p"><circle r="{n(core)}"/></clipPath>'
+        f'<radialGradient id="{uid}k"><stop offset="0" stop-color="#ff6b75" stop-opacity=".95"/><stop offset=".5" stop-color="#ff2238" stop-opacity=".5"/><stop offset="1" stop-color="#ff2238" stop-opacity="0"/></radialGradient>'
+        f'<radialGradient id="{uid}d"><stop offset="0" stop-color="#1c0002" stop-opacity=".9"/><stop offset=".55" stop-color="#3a0005" stop-opacity=".5"/><stop offset="1" stop-color="#3a0005" stop-opacity="0"/></radialGradient>'
+        f'<radialGradient id="{uid}r" cx=".4" cy=".38" r=".64"><stop offset=".55" stop-color="#120002" stop-opacity="0"/><stop offset="1" stop-color="#120002" stop-opacity=".85"/></radialGradient>')
+    wave = "".join(f'<circle r="{n(core)}" fill="none" stroke="{t["red"]}" stroke-width="2" opacity="0"><animate attributeName="r" dur="4.2s" begin="{b}s" repeatCount="indefinite" values="{n(core)};{n(core*3)}" calcMode="spline" keyTimes="0;1" keySplines=".2 .6 .4 1"/><animate attributeName="opacity" dur="4.2s" begin="{b}s" repeatCount="indefinite" values=".7;0"/></circle>' for b in (0, 2.1))
+    ball = (f'{wave}<g><animateTransform attributeName="transform" type="scale" dur="2.1s" repeatCount="indefinite" values="1;1.09;1;1.04;1" keyTimes="0;.14;.36;.5;1"/>'
+            f'<circle r="{n(core)}" fill="url(#{uid}c)"/><g clip-path="url(#{uid}p)">{"".join(blobs)}</g><circle r="{n(core)}" fill="url(#{uid}r)"/><circle cx="{n(-core*.3)}" cy="{n(-core*.32)}" r="{n(core*.62)}" fill="url(#{uid}g)"/>'
+            f'<path d="M{n(-core*.86)} {n(core*.5)}A{n(core)} {n(core)} 0 0 0 {n(core*.86)} {n(core*.5)}" fill="none" stroke="#ff4757" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round"/></g>')
     return (f'<defs>{"".join(defs)}</defs><g transform="translate({cx} {cy})"><circle class="gl" r="{n(core*2.9)}" fill="url(#{uid}h)"/>'
             f'<g fill="{t["dust"]}">{"".join(dust)}</g><g class="mo">{"".join(back)}</g><g class="st">{"".join(sb)}</g>{ball}'
             f'<g class="mo">{"".join(front)}{"".join(el)}</g><g class="st">{"".join(sf)}</g></g>')
