@@ -27,7 +27,7 @@ I build video and image tools that AI agents can run offline, and contribute the
 
 - **[Clean background plates](https://github.com/imagine-art/CreativeWorkshop-for-Agents/pull/598)**: builds an empty scene from three aligned photos.
 
-[![ImagineArt builder](https://oss.imagine.art/badge/AtomNetw0rk.svg)](https://oss.imagine.art)
+[![ImagineArt builder](https://oss.imagine.art/badge/AtomNetw0rk.svg)](https://oss.imagine.art/cert/IA-2026-T50-96387746)
 
 <h2><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AtomNetw0rk/AtomNetw0rk/main/assets/h-activity-light.svg"><img src="https://raw.githubusercontent.com/AtomNetw0rk/AtomNetw0rk/main/assets/h-activity-dark.svg" alt="Activity"></picture></h2>
 
