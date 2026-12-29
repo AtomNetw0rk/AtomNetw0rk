@@ -45,9 +45,9 @@ def wrap(s, font, size, maxw):
         else: cur = t
     return lines + [cur]
 
-def svg(w, h, body, label, css="", always=False):
-    # always=True keeps moving even when the visitor's system reduces motion (hero only, owner's choice)
-    style = f"<style>{css}</style>" if always else f"<style>{css}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.mo{{display:none}}.st{{display:inline!important}}}}</style>"
+def svg(w, h, body, label, css=""):
+    # Motion always runs, even when the visitor's system asks for less of it (owner's choice).
+    style = f"<style>{css}</style>" if css else ""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{label}">'
             f"<title>{label}</title>{style}{body}</svg>")
 

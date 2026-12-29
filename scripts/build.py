@@ -58,7 +58,7 @@ def hero(t, mobile):
     if not mobile:
         b += f'<rect x="{M}" y="544" width="600" height="1" fill="{t["line"]}" style="animation:dr 1.2s .8s cubic-bezier(.22,1,.36,1) backwards;transform-origin:{M}px 0"/>'
         b += '<g class="in" style="animation-delay:1.2s">' + text(M, 588, "SELECTED CLIENTS", "m", 13, t["mute"], 1) + text(M+184, 589, "Caspian Sanat Zaal", "s", 19, t["ink"]) + text(M+396, 589, "Zaal Market", "s", 19, t["ink"]) + "</g>"
-    return svg(W, H, b, label, RISE + atom.CSS, always=True)
+    return svg(W, H, b, label, RISE + atom.CSS)
 
 def button(label, t, primary):
     fs = 14; w = round(width(label, "m", fs, .6) + 62); h = 44
